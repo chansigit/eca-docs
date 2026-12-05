@@ -20,7 +20,8 @@ the command was started from. The single steps accept relative paths.
 
 Usually. When no layer holds counts, ECA-PP recovers them with
 [stancounts](https://github.com/chansigit/stancounts), from log-normalized values or from
-linearly scaled ones (CPM, or counts divided by a size factor). Data that cannot be taken back
+linearly scaled ones (CPM, or counts divided by a size factor; since 0.6.8 also when the values
+are moderate, as after `normalize_total` without a log). Data that cannot be taken back
 to counts (values scaled to zero mean, for example) is rejected with the reason, rather than
 treated as counts.
 
