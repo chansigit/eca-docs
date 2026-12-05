@@ -18,10 +18,11 @@ the command was started from. The single steps accept relative paths.
 
 ## My data is normalized. Can I still use it?
 
-Usually. When no layer holds counts, ECA-PP recovers them from log-normalized values with
-[stancounts](https://github.com/chansigit/stancounts). Data that cannot be taken back to
-counts (scaled values, for example) is rejected with the reason, rather than treated as
-counts.
+Usually. When no layer holds counts, ECA-PP recovers them with
+[stancounts](https://github.com/chansigit/stancounts), from log-normalized values or from
+linearly scaled ones (CPM, or counts divided by a size factor). Data that cannot be taken back
+to counts (values scaled to zero mean, for example) is rejected with the reason, rather than
+treated as counts.
 
 ## The species could not be decided.
 

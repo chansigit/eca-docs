@@ -18,7 +18,8 @@ it can tell them. The input file is not changed.
 2. **One model call** reads the whole profile and returns up to three batch candidates and
    the cell-type column. Values count, not names: a column called `ann0608` whose values are
    cell-type names is a cell-type column. Without a model, rules based on column names take
-   its place.
+   its place. Columns that flag cell quality (doublet calls, `is_cell`, `pass_filter` and the
+   like) are never batch candidates.
 3. **A ladder orders the batch candidates**: first technical and donor columns (sample,
    library, channel, donor), then groups derived from cell names, then conditions, sex,
    other columns and pairs of columns. The model's ranking orders candidates within one rung.
@@ -81,11 +82,12 @@ in `classification.usage` and `metrics.llm`.
 
 | Option | Default | Effect |
 | --- | --- | --- |
+| `--batch COL` or `none` | not set | you name the batch: `COL` is tested alone (adopted: `correction: "recommended"`, otherwise `"unnecessary"`); `none` records no batch and runs no trial. The cell type is still chosen |
 | `--max-probes N` | 4 | test at most this many batch candidates |
 | `--n-cells N` | adaptive | cells in a trial's subsample: 50 per batch, between 5,000 and 30,000 |
 | `--no-probe` | off | no trials: profile and classification only; `batch` is `null` with a warning |
 | `--platform P` | `auto` | `droplet`, `plate`, `microwell` or `split-pool` |
-| `--seed N` | 0 | seed of the subsample; the same seed gives the same trial measurements |
+| `--seed N` | 0 | seed of the subsample; the same seed on the same number of CPUs gives the same trial measurements |
 | `--model ID` | backend default | the model |
 
 Datasets of fewer than 300 cells get no trials (`dataset_too_small_to_probe`); the cell-type
