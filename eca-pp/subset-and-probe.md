@@ -45,8 +45,7 @@ slows down sharply.
 `--batch-col` takes an obs column name, or a TSV file of `cell_id<TAB>value` (such as the
 `batch.tsv` of identify-columns). `OUTDIR/result.json` holds the measurements: iLISI before and
 after (raw and normalized), whether Harmony converged and in how many iterations
-(`harmony_iterations` of at most `harmony_max_iterations`: 10, and 100 when the first run did
-not converge and was repeated, 0.6.6), the number of batches, the timings, the
+(`harmony_iterations` of at most `harmony_max_iterations`, 100 since 0.6.7), the number of batches, the timings, the
 number of CPUs used (`metrics.threads`) and the versions of brisc and eca-harmony (`metrics.engine`).
 A Harmony run that does not converge is a valid observation, not an error. A column that
 cannot be tested (a single batch left in the subsample, fewer than 300 cells) is rejected

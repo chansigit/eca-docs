@@ -14,13 +14,13 @@ ECA-PP inside a `python:3.12-slim` container (Docker or Apptainer).
 
 ## Install
 
-Install release 0.6.6 from GitHub, preferably in a dedicated environment:
+Install release 0.6.7 from GitHub, preferably in a dedicated environment:
 
 ```bash
 pip install \
   "stangene @ https://github.com/chansigit/stangene/archive/3a1e99813ce7ae4b25f045e2185d925ce3cf0b68.tar.gz" \
   "stancounts @ https://github.com/chansigit/stancounts/archive/cc24b86964d3858ee10c0231e0aeb5c547477f5f.tar.gz" \
-  "eca-pp[probe,openai] @ https://github.com/chansigit/eca-pp/archive/refs/tags/v0.6.6.tar.gz" \
+  "eca-pp[probe,openai] @ https://github.com/chansigit/eca-pp/archive/refs/tags/v0.6.7.tar.gz" \
   --find-links https://github.com/chansigit/brisc/releases/expanded_assets/wheel-0.2.7.dev6-gf7b9812 \
   --find-links https://github.com/chansigit/eca-harmony/releases/expanded_assets/v0.2.2
 ```

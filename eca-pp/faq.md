@@ -47,7 +47,7 @@ No. `null` means no suitable column was found or the evidence was not enough, an
 `warnings` says which. A batch with `correction: "unnecessary"` means the batches already mix
 and correcting them is not needed. A batch you named with `--batch` can also end with
 `"ineffective"` (Harmony converged but did not mix the batches) or `"not_converged"` (Harmony
-did not converge, even with 100 iterations, or failed); the evidence says which. Neither calls
+did not converge in 100 iterations, or failed); the evidence says which. Neither calls
 for correction.
 
 ## Do I need a model?

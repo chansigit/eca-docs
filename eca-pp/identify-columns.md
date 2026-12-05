@@ -25,8 +25,8 @@ it can tell them. The input file is not changed.
    other columns and pairs of columns. The model's ranking orders candidates within one rung.
 4. **Integration trials** test the candidates in that order, at most `--max-probes`: on a
    subsample of cells, Harmony corrects for the candidate and iLISI measures how well the
-   batches mix before and after. Harmony runs at most 10 iterations; a run that does not
-   converge is repeated once with at most 100 (0.6.6). The first candidate that converges and
+   batches mix before and after. Harmony stops when it converges, after at most 100
+   iterations (10 before 0.6.6). The first candidate that converges and
    improves the mixing is adopted (`correction: "recommended"`); a candidate whose batches already mix before
    correction is adopted with `correction: "unnecessary"`. If none qualifies, `batch` is `null`
    with a warning. The goal is that the same cell type lines up across samples, so a
@@ -83,7 +83,7 @@ in `classification.usage` and `metrics.llm`.
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `--batch COL` or `none` | not set | you name the batch: `COL` is tested alone and stays the batch: `correction` is `"recommended"` when adopted, `"unnecessary"` when the batches already mix or the trial cannot test the column, `"ineffective"` when Harmony converges without the gain, `"not_converged"` when it does not converge even with 100 iterations or fails (0.6.6); `none` records no batch and runs no trial. The cell type is still chosen |
+| `--batch COL` or `none` | not set | you name the batch: `COL` is tested alone and stays the batch: `correction` is `"recommended"` when adopted, `"unnecessary"` when the batches already mix or the trial cannot test the column, `"ineffective"` when Harmony converges without the gain, `"not_converged"` when it does not converge in 100 iterations or fails (0.6.6); `none` records no batch and runs no trial. The cell type is still chosen |
 | `--max-probes N` | 4 | test at most this many batch candidates |
 | `--n-cells N` | adaptive | cells in a trial's subsample: 50 per batch, between 5,000 and 30,000 |
 | `--no-probe` | off | no trials: profile and classification only; `batch` is `null` with a warning |
