@@ -45,7 +45,8 @@ an exit code. Read the status first, then the reasons.
 
 - `columns.batch`: the batch column (`value`), whether it came from obs or was derived from
   the cell names (`kind`), and whether correcting it helps (`correction`: `recommended` or
-  `unnecessary`). `null` means no batch structure was found or the evidence was not enough;
+  `unnecessary`; for a batch named with `--batch`, also `ineffective` or `not_converged`, see
+  [identify-columns](identify-columns.md)). Correct the batch only when it is `recommended`. `null` means no batch structure was found or the evidence was not enough;
   that is a result, not an error.
 - `columns.cell_type`: the authors' cell-type column, or `null`.
 - `columns.organ`, `columns.library`, `columns.sample`: the organ or tissue column, the
