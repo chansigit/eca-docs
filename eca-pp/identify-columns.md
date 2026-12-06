@@ -54,7 +54,8 @@ recovers. `columns.sample` is the experimental sample when the adopted batch is 
 (a condition, or sex). `sample_unit` names the unit for per-sample QC downstream: `library`
 if there is one, else `sample`, else `batch`; without any of them, `whole` for a split-pool
 or plate dataset or one of at most 30,000 cells, and `stop` for a large droplet dataset with
-no way to tell its samples apart. Run again with `--platform` if the platform was wrong.
+no way to tell its samples apart. With `--batch none` such a dataset is `whole` too (0.6.9): you
+said it has no batch, so it is one sample. Run again with `--platform` if the platform was wrong.
 
 ## Choosing a model
 

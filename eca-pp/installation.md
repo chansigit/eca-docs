@@ -14,18 +14,18 @@ ECA-PP inside a `python:3.12-slim` container (Docker or Apptainer).
 
 ## Install
 
-Install release 0.6.8 from GitHub, preferably in a dedicated environment:
+Install release 0.6.9 from GitHub, preferably in a dedicated environment:
 
 ```bash
 pip install \
-  "eca-pp[probe,openai] @ https://github.com/chansigit/eca-pp/releases/download/v0.6.8/eca_pp-0.6.8-py3-none-any.whl" \
+  "eca-pp[probe,openai] @ https://github.com/chansigit/eca-pp/releases/download/v0.6.9/eca_pp-0.6.9-py3-none-any.whl" \
   --find-links https://github.com/chansigit/brisc/releases/expanded_assets/wheel-0.2.7.dev6-gf7b9812 \
   --find-links https://github.com/chansigit/eca-harmony/releases/expanded_assets/v0.2.2
 ```
 
 - [stangene](https://github.com/chansigit/stangene), the gene-mapping library, and
   [stancounts](https://github.com/chansigit/stancounts), which recovers counts from normalized
-  data, come from PyPI (stangene 0.6.0, stancounts 0.3.1 or later).
+  data, come from PyPI (stangene 0.6.0, stancounts 0.3.2 or later).
 - The two `--find-links` are where pip finds the brisc and eca-harmony builds. Without them the
   install fails.
 
