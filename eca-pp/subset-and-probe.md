@@ -38,7 +38,7 @@ eca-pp integration-probe STANDARDIZED.h5ad --batch-col SPEC -o OUTDIR [--n-cells
 Runs one integration trial for a batch column of your choice, the same trial
 `identify-columns` runs: a subsample keeping every batch, variable genes, PCA, Harmony on the
 batch column, and iLISI before and after. Use it to check a batch choice yourself; it is not
-an integration of the dataset. PCA (brisc), Harmony (eca-harmony) and iLISI use every CPU the
+an integration of the dataset. PCA (eca-pca; brisc before 0.6.11), Harmony (eca-harmony) and iLISI use every CPU the
 process may use, in a Slurm job the CPUs of the job; on CPUs busy with other work Harmony
 slows down sharply.
 
@@ -46,7 +46,7 @@ slows down sharply.
 `batch.tsv` of identify-columns). `OUTDIR/result.json` holds the measurements: iLISI before and
 after (raw and normalized), whether Harmony converged and in how many iterations
 (`harmony_iterations` of at most `harmony_max_iterations`, 100 since 0.6.7), the number of batches, the timings, the
-number of CPUs used (`metrics.threads`) and the versions of brisc and eca-harmony (`metrics.engine`).
+number of CPUs used (`metrics.threads`) and the versions of the PCA and Harmony libraries (`metrics.engine`).
 A Harmony run that does not converge is a valid observation, not an error. A column that
 cannot be tested (a single batch left in the subsample, fewer than 300 cells) is rejected
 with exit code 2 and the reason.

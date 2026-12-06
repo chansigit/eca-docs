@@ -2,31 +2,32 @@
 
 ## Requirements
 
-- Linux on x86-64, with **glibc 2.39 or newer** (for example Ubuntu 24.04 or Debian 13).
-- **Python 3.12.**
+- Linux on x86-64 with AVX2 and FMA (x86-64-v3: Intel Haswell, AMD Zen or newer), with
+  **glibc 2.34 or newer** (for example RHEL 9, Ubuntu 22.04 or Debian 12).
+- **Python 3.11 or newer.**
 - CPUs only; no GPU is used.
 
-The integration trials of `identify-columns` use our build of
-[brisc](https://github.com/chansigit/brisc), a wheel made for CPython 3.12 and glibc 2.39, and our
+The integration trials of `identify-columns` use our
+[eca-pca](https://github.com/chansigit/eca-pca) for PCA (since 0.6.11; brisc before) and our
 [eca-harmony](https://github.com/chansigit/eca-harmony) for Harmony.
-On an older system, such as a cluster running CentOS 7 or RHEL 8/9, install and run
+On an older system, such as a cluster running CentOS 7 or RHEL 8, install and run
 ECA-PP inside a `python:3.12-slim` container (Docker or Apptainer).
 
 ## Install
 
-Install release 0.6.9 from GitHub, preferably in a dedicated environment:
+Install release 0.6.11 from GitHub, preferably in a dedicated environment:
 
 ```bash
 pip install \
-  "eca-pp[probe,openai] @ https://github.com/chansigit/eca-pp/releases/download/v0.6.9/eca_pp-0.6.9-py3-none-any.whl" \
-  --find-links https://github.com/chansigit/brisc/releases/expanded_assets/wheel-0.2.7.dev6-gf7b9812 \
-  --find-links https://github.com/chansigit/eca-harmony/releases/expanded_assets/v0.2.2
+  "eca-pp[probe,openai] @ https://github.com/chansigit/eca-pp/releases/download/v0.6.11/eca_pp-0.6.11-py3-none-any.whl" \
+  --find-links https://github.com/chansigit/eca-pca/releases/expanded_assets/v0.1.1 \
+  --find-links https://github.com/chansigit/eca-harmony/releases/expanded_assets/v0.2.4
 ```
 
 - [stangene](https://github.com/chansigit/stangene), the gene-mapping library, and
   [stancounts](https://github.com/chansigit/stancounts), which recovers counts from normalized
   data, come from PyPI (stangene 0.6.0, stancounts 0.3.2 or later).
-- The two `--find-links` are where pip finds the brisc and eca-harmony builds. Without them the
+- The two `--find-links` are where pip finds the eca-pca and eca-harmony builds. Without them the
   install fails.
 
 Check the installation:
@@ -39,7 +40,7 @@ eca-pp run --help
 
 | Extra | What it adds | Needed for |
 | --- | --- | --- |
-| `probe` | scanpy, brisc, eca-harmony, numba, scikit-learn | the integration trials of `identify-columns` and `integration-probe` |
+| `probe` | scanpy, eca-pca, eca-harmony, numba, scikit-learn | the integration trials of `identify-columns` and `integration-probe` |
 | `openai` | OpenAI Agents SDK | the default model backend of `identify-columns` |
 | `claude` | Claude Agent SDK | the Claude backend (`HARNESS=claude`) |
 | `llm` | DeepSeek harness SDK | the DeepSeek backend (`HARNESS=deepseek`) |
@@ -54,11 +55,8 @@ To work on ECA-PP itself:
 
 ```bash
 git clone https://github.com/chansigit/eca-pp && cd eca-pp
-pip install \
-  "stangene @ https://github.com/chansigit/stangene/archive/3a1e99813ce7ae4b25f045e2185d925ce3cf0b68.tar.gz" \
-  "stancounts @ https://github.com/chansigit/stancounts/archive/cc24b86964d3858ee10c0231e0aeb5c547477f5f.tar.gz" \
-  ".[probe,openai,test]" \
-  --find-links https://github.com/chansigit/brisc/releases/expanded_assets/wheel-0.2.7.dev6-gf7b9812 \
-  --find-links https://github.com/chansigit/eca-harmony/releases/expanded_assets/v0.2.2
+pip install ".[probe,openai,test]" \
+  --find-links https://github.com/chansigit/eca-pca/releases/expanded_assets/v0.1.1 \
+  --find-links https://github.com/chansigit/eca-harmony/releases/expanded_assets/v0.2.4
 pytest tests -q
 ```

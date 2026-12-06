@@ -20,7 +20,7 @@ eca-pp run /data/study.h5ad -o /data/study-eca-pp
 ```
 
 ECA-PP is the first stage of ECA-RSI, which reviews, integrates and annotates its
-products. You can also use ECA-PP on its own. This guide covers ECA-PP 0.6.9.
+products. You can also use ECA-PP on its own. This guide covers ECA-PP 0.6.11.
 
 ```{toctree}
 :maxdepth: 1
