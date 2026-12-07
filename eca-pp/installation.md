@@ -15,12 +15,12 @@ ECA-PP inside a `python:3.12-slim` container (Docker or Apptainer).
 
 ## Install
 
-Install release 0.6.11 from GitHub, preferably in a dedicated environment:
+Install release 0.6.12 from GitHub, preferably in a dedicated environment:
 
 ```bash
 pip install \
-  "eca-pp[probe,openai] @ https://github.com/chansigit/eca-pp/releases/download/v0.6.11/eca_pp-0.6.11-py3-none-any.whl" \
-  --find-links https://github.com/chansigit/eca-pca/releases/expanded_assets/v0.1.1 \
+  "eca-pp[probe,openai] @ https://github.com/chansigit/eca-pp/releases/download/v0.6.12/eca_pp-0.6.12-py3-none-any.whl" \
+  --find-links https://github.com/chansigit/eca-pca/releases/expanded_assets/v0.1.3 \
   --find-links https://github.com/chansigit/eca-harmony/releases/expanded_assets/v0.2.4
 ```
 
@@ -56,7 +56,7 @@ To work on ECA-PP itself:
 ```bash
 git clone https://github.com/chansigit/eca-pp && cd eca-pp
 pip install ".[probe,openai,test]" \
-  --find-links https://github.com/chansigit/eca-pca/releases/expanded_assets/v0.1.1 \
+  --find-links https://github.com/chansigit/eca-pca/releases/expanded_assets/v0.1.3 \
   --find-links https://github.com/chansigit/eca-harmony/releases/expanded_assets/v0.2.4
 pytest tests -q
 ```
