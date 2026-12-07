@@ -9,26 +9,26 @@
 
 The integration trials of `identify-columns` use our
 [eca-pca](https://github.com/chansigit/eca-pca) for PCA (since 0.6.11; brisc before) and our
-[eca-harmony](https://github.com/chansigit/eca-harmony) for Harmony.
+[eca-harmony](https://github.com/chansigit/eca-harmony) for Harmony, and our
+[eca-neighbors](https://github.com/chansigit/eca-neighbors) for the neighbours of iLISI (since 0.6.13; scikit-learn before).
 On an older system, such as a cluster running CentOS 7 or RHEL 8, install and run
 ECA-PP inside a `python:3.12-slim` container (Docker or Apptainer).
 
 ## Install
 
-Install release 0.6.12 from GitHub, preferably in a dedicated environment:
+Install release 0.6.13 from GitHub, preferably in a dedicated environment:
 
 ```bash
 pip install \
-  "eca-pp[probe,openai] @ https://github.com/chansigit/eca-pp/releases/download/v0.6.12/eca_pp-0.6.12-py3-none-any.whl" \
-  --find-links https://github.com/chansigit/eca-pca/releases/expanded_assets/v0.1.3 \
-  --find-links https://github.com/chansigit/eca-harmony/releases/expanded_assets/v0.2.4
+  "eca-pp[probe,openai] @ https://github.com/chansigit/eca-pp/releases/download/v0.6.13/eca_pp-0.6.13-py3-none-any.whl" \
+  --find-links https://github.com/chansigit/eca-pca/releases/expanded_assets/v0.1.3
 ```
 
 - [stangene](https://github.com/chansigit/stangene), the gene-mapping library, and
   [stancounts](https://github.com/chansigit/stancounts), which recovers counts from normalized
   data, come from PyPI (stangene 0.6.0, stancounts 0.3.2 or later).
-- The two `--find-links` are where pip finds the eca-pca and eca-harmony builds. Without them the
-  install fails.
+- eca-harmony and eca-neighbors come from PyPI too (since 0.6.13).
+- The `--find-links` is where pip finds the eca-pca build. Without it the install fails.
 
 Check the installation:
 
@@ -40,7 +40,7 @@ eca-pp run --help
 
 | Extra | What it adds | Needed for |
 | --- | --- | --- |
-| `probe` | scanpy, eca-pca, eca-harmony, numba, scikit-learn | the integration trials of `identify-columns` and `integration-probe` |
+| `probe` | scanpy, eca-pca, eca-harmony, eca-neighbors, numba | the integration trials of `identify-columns` and `integration-probe` |
 | `openai` | OpenAI Agents SDK | the default model backend of `identify-columns` |
 | `claude` | Claude Agent SDK | the Claude backend (`HARNESS=claude`) |
 | `llm` | DeepSeek harness SDK | the DeepSeek backend (`HARNESS=deepseek`) |
@@ -56,7 +56,6 @@ To work on ECA-PP itself:
 ```bash
 git clone https://github.com/chansigit/eca-pp && cd eca-pp
 pip install ".[probe,openai,test]" \
-  --find-links https://github.com/chansigit/eca-pca/releases/expanded_assets/v0.1.3 \
-  --find-links https://github.com/chansigit/eca-harmony/releases/expanded_assets/v0.2.4
+  --find-links https://github.com/chansigit/eca-pca/releases/expanded_assets/v0.1.3
 pytest tests -q
 ```
